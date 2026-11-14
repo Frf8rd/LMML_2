@@ -1,1 +1,2 @@
-# LMML_2
+File city_aliases is for linking different spellings of the same town to the one common form.
+This dictionary is used in findland.ipynb which normalizes data and finds unique connections. The top 7 towns form the flag - HOTLINE
