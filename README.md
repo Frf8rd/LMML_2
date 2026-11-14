@@ -1,1 +1,4 @@
-# LMML_2
+I added project_pipeline.ipynb to test different 'bugs'.
+The first one is: Scaling the whole data, instead we need to fit it on training only. As we can see the resulting accuracy is not statistically significant so this is DECOY.
+The second one is: Adding stratify to preserve approx. the same proportions, which we generally use for classification. The resulting accuracy remains the same - DECOY.
+The last one - We can see that from 1971+ people only 900 unique data_of_birth+citizen columns which is quite strange if we consider the data 'random'. We then see that rows with the same identity(data+citezinship) share the same label, meaning it is THE SAME PERSON. WE need to create a pipeline with cross validation that ENSURES that one group is either in testing or training, not in both. I implemented it in project_pipeline.py with make_pipeline which consists of scaler and KNN. Then, i used cross_val_predict with LeaveOneGroupOut and groups as identities. The resulting accuracy is 0.77! A great decrease, if you ask me.
