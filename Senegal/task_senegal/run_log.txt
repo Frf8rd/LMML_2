@@ -1,3 +1,0 @@
-wrote 20 answers to answers.json
-quality: 20/20 questions cleared their bar -> PASS
-tokens: 1160 / budget 1200 -> PASS
