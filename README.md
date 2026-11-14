@@ -1,1 +1,3 @@
-# LMML_2
+I wrote my expl. in notebook so nothing new here.
+First i checked every split column apart - cut if numerical and categories for categorical. No reversal as expected. Then i observed the correlation between treatment and distance_from_porto_km. I plotted distance and found a gap at around 110 km. I split plots in 'far' and 'near'.
+It turns out that far plots succeed more than near ones AND that treatment method has more far ports than control, meaning that the overall win of treatment is explained by plot location, not the irrigation method. This is why inside each distance group the new method gives no advantage and the control is a little bit ahead.
