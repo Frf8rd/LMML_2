@@ -1,447 +1,333 @@
-
-import zipfile
-import cv2
-import numpy as np
 import csv
 import os
-import re
+import sys
+import time
+import zipfile
 from collections import OrderedDict
 
-# ==========================================
-# CONFIGURARE
-# ==========================================
-
-MIN_INLIERS = 20
-MIN_MATCHES = 40
-MIN_RATIO = 0.80
-MIN_OVERLAP = 0.60
-
-LOWE_RATIO = 0.75
-SIFT_FEATURES = 3000
+import cv2
+import numpy as np
 
 INPUT_FILE = "test-input.zip"
 OUTPUT_FILE = "output.csv"
+TRAIN_FILE = "train-output.csv"
 
-IMAGE_CACHE_SIZE = 100
-FEATURE_CACHE_SIZE = 200
+TIME_BUDGET = float(os.environ.get("TIME_BUDGET", "900"))  # secunde
+START = time.time()
 
-# ==========================================
-# INITIALIZARE
-# ==========================================
+# ---------------- parametri ----------------
+RETR_SIDE = 480        # latura maxima pentru retrieval
+RETR_FEATS = 400       # features/imagine pentru retrieval
+VER_SIDE = 640         # latura maxima pentru verificare
+VER_FEATS = 1500       # features/imagine pentru verificare
+VOTE_MIN = 6           # voturi minime pentru candidat
+MAX_CAND_PER_IMG = 10
+DHASH_CAND = 8         # distanta Hamming pentru candidati dHash
+DHASH_ACCEPT = 2       # accept direct sub acest prag
+LOWE = 0.80
 
-sift = cv2.SIFT_create(nfeatures=SIFT_FEATURES)
-matcher = cv2.BFMatcher(cv2.NORM_L2)
+AFF_THR = 3.0
+AFF_MIN_INL = 20
+AFF_MIN_RATIO = 0.60
+HOM_THR = 2.5
+HOM_MIN_INL = 30
+HOM_MIN_RATIO = 0.75
+MIN_GOOD = 20
 
-image_cache = OrderedDict()
-feature_cache = OrderedDict()
-
-
-# ==========================================
-# SALVARE CSV
-# ==========================================
-
-def save_output(results):
-
-    with open(
-        OUTPUT_FILE,
-        "w",
-        newline="",
-        encoding="utf-8"
-    ) as file:
-
-        writer = csv.writer(file)
-
-        writer.writerow([
-            "image_a",
-            "image_b"
-        ])
-
-        writer.writerows(results)
+EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff")
 
 
-# ==========================================
-# CITIRE IMAGINE
-# ==========================================
+def log(*a):
+    print(*a, flush=True)
 
-def get_image(zip_file, filename):
 
-    if filename in image_cache:
-        image_cache.move_to_end(filename)
-        return image_cache[filename]
+def save_output(pairs):
+    with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["image_a", "image_b"])
+        w.writerows(pairs)
 
+
+def time_left():
+    return TIME_BUDGET - (time.time() - START)
+
+
+def load_gray(zf, name, max_side):
     try:
-
-        image_bytes = zip_file.read(filename)
-
-        array = np.frombuffer(
-            image_bytes,
-            dtype=np.uint8
-        )
-
-        image = cv2.imdecode(
-            array,
-            cv2.IMREAD_GRAYSCALE
-        )
-
-        if image is None:
+        data = np.frombuffer(zf.read(name), dtype=np.uint8)
+        img = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
+        if img is None:
             return None
-
-        image_cache[filename] = image
-
-        if len(image_cache) > IMAGE_CACHE_SIZE:
-            image_cache.popitem(last=False)
-
-        return image
-
+        h, w = img.shape[:2]
+        m = max(h, w)
+        if m > max_side:
+            s = max_side / m
+            img = cv2.resize(img, (max(1, int(w * s)), max(1, int(h * s))),
+                             interpolation=cv2.INTER_AREA)
+        return img
     except Exception:
         return None
 
 
-# ==========================================
-# EXTRAGERE FEATURE-URI SIFT
-# ==========================================
-
-def get_features(zip_file, filename):
-
-    if filename in feature_cache:
-        feature_cache.move_to_end(filename)
-        return feature_cache[filename]
-
-    image = get_image(zip_file, filename)
-
-    if image is None:
-        return None
-
-    keypoints, descriptors = sift.detectAndCompute(
-        image,
-        None
-    )
-
-    if descriptors is None or keypoints is None:
-        return None
-
-    result = (
-        keypoints,
-        descriptors,
-        image.shape
-    )
-
-    feature_cache[filename] = result
-
-    if len(feature_cache) > FEATURE_CACHE_SIZE:
-        feature_cache.popitem(last=False)
-
-    return result
-
-
-# ==========================================
-# EXTRAGERE NUMAR DIN NUMELE FISIERULUI
-# ==========================================
-
-def get_number(filename):
-
-    name = os.path.basename(filename)
-
-    match = re.search(r"\d+", name)
-
-    if match:
-        return int(match.group())
-
-    return None
-
-
-# ==========================================
-# ANALIZA UNEI PERECHI
-# ==========================================
-
-def analyze_pair(zip_file, image_a, image_b):
-
-    features_a = get_features(zip_file, image_a)
-    features_b = get_features(zip_file, image_b)
-
-    if features_a is None or features_b is None:
-        return False
-
-    kp_a, des_a, shape_a = features_a
-    kp_b, des_b, shape_b = features_b
-
-    try:
-
-        matches = matcher.knnMatch(
-            des_a,
-            des_b,
-            k=2
-        )
-
-    except cv2.error:
-        return False
-
-    # Lowe ratio test
-    good_matches = []
-
-    for pair in matches:
-
-        if len(pair) < 2:
-            continue
-
-        m, n = pair
-
-        if m.distance < LOWE_RATIO * n.distance:
-            good_matches.append(m)
-
-    if len(good_matches) < MIN_MATCHES:
-        return False
-
-    # Coordonatele punctelor
-    src_points = np.float32([
-        kp_a[m.queryIdx].pt
-        for m in good_matches
-    ]).reshape(-1, 1, 2)
-
-    dst_points = np.float32([
-        kp_b[m.trainIdx].pt
-        for m in good_matches
-    ]).reshape(-1, 1, 2)
-
-    # Transformare geometrica
-    try:
-
-        homography, mask = cv2.findHomography(
-            src_points,
-            dst_points,
-            cv2.RANSAC,
-            5.0
-        )
-
-    except cv2.error:
-        return False
-
-    if homography is None or mask is None:
-        return False
-
-    # Verificare inliers
-    inliers = int(np.sum(mask))
-
-    if inliers < MIN_INLIERS:
-        return False
-
-    inlier_ratio = inliers / len(good_matches)
-
-    if inlier_ratio < MIN_RATIO:
-        return False
-
-    # ======================================
-    # CALCUL OVERLAP
-    # ======================================
-
-    height_a, width_a = shape_a
-    height_b, width_b = shape_b
-
-    mask_a = np.ones(
-        (height_a, width_a),
-        dtype=np.uint8
-    ) * 255
-
-    mask_b = np.ones(
-        (height_b, width_b),
-        dtype=np.uint8
-    ) * 255
-
-    try:
-
-        warped_mask = cv2.warpPerspective(
-            mask_a,
-            homography,
-            (width_b, height_b)
-        )
-
-    except cv2.error:
-        return False
-
-    intersection = cv2.bitwise_and(
-        warped_mask,
-        mask_b
-    )
-
-    intersection_area = np.count_nonzero(intersection)
-    area_a = np.count_nonzero(warped_mask)
-    area_b = np.count_nonzero(mask_b)
-
-    if area_a == 0 or area_b == 0:
-        return False
-
-    overlap = intersection_area / min(area_a, area_b)
-
-    if overlap < MIN_OVERLAP:
-        return False
-
-    return True
-
-
-# ==========================================
-# IDENTIFICARE IMAGINI DIN ZIP
-# ==========================================
-
-def get_images(zip_file):
-
-    extensions = (
-        ".jpg",
-        ".jpeg",
-        ".png",
-        ".webp"
-    )
-
-    images = []
-
-    for filename in zip_file.namelist():
-
-        if filename.lower().endswith(extensions):
-
-            if not filename.endswith("/"):
-                images.append(filename)
-
-    return images
-
-
-# ==========================================
-# GENERARE PERECHI CANDIDATE
-# ==========================================
-
-def generate_candidates(images):
-
-    numbered_images = []
-
-    for filename in images:
-
-        number = get_number(filename)
-
-        if number is not None:
-            numbered_images.append(
-                (number, filename)
-            )
-
-    numbered_images.sort(
-        key=lambda x: x[0]
-    )
-
-    candidates = []
-
-    for i in range(len(numbered_images)):
-
-        number_a, image_a = numbered_images[i]
-
-        j = i + 1
-
-        while j < len(numbered_images):
-
-            number_b, image_b = numbered_images[j]
-
-            difference = number_b - number_a
-
-            if difference > 2:
+def rootsift(des):
+    des = des.astype(np.float32)
+    des /= (des.sum(axis=1, keepdims=True) + 1e-7)
+    return np.sqrt(des)
+
+
+def compute(sift, gray):
+    if gray is None:
+        return None, None
+    kp, des = sift.detectAndCompute(gray, None)
+    if des is None or len(kp) < 2:
+        return None, None
+    return kp, rootsift(des)
+
+
+def dhash(gray):
+    if gray is None:
+        return 0
+    t = cv2.resize(gray, (9, 8), interpolation=cv2.INTER_AREA)
+    bits = (t[:, 1:] > t[:, :-1]).flatten()
+    v = 0
+    for b in bits:
+        v = (v << 1) | int(b)
+    return v
+
+
+# ---------------- retrieval ----------------
+def find_candidates(zf, images):
+    n = len(images)
+    nfeat = RETR_FEATS if n <= 2500 else 250
+    sift = cv2.SIFT_create(nfeatures=nfeat)
+
+    descs = []
+    hashes = np.zeros(n, dtype=np.uint64)
+    for i, name in enumerate(images):
+        g = load_gray(zf, name, RETR_SIDE)
+        hashes[i] = np.uint64(dhash(g))
+        _, d = compute(sift, g)
+        descs.append(d)
+        if time_left() < TIME_BUDGET * 0.5:
+            log("Timp insuficient la extragere, continui cu ce am")
+            for _ in range(i + 1, n):
+                descs.append(None)
+            break
+    owner_parts = [np.full(len(d), i, dtype=np.int32)
+                   for i, d in enumerate(descs) if d is not None]
+    cand = {}  # (i,j) -> [vote_normal, vote_flip]
+
+    if owner_parts:
+        data = np.vstack([d for d in descs if d is not None]).astype(np.float32)
+        owner = np.concatenate(owner_parts)
+        k = int(min(6, len(data)))
+        flann = cv2.flann_Index(data, dict(algorithm=1, trees=4))
+        sp = dict(checks=48)
+
+        def vote(q, i):
+            idx, dist = flann.knnSearch(q, k, params=sp)
+            idx = np.clip(idx, 0, len(owner) - 1)
+            own = owner[idx]
+            dist = dist.astype(np.float64).copy()
+            dist[own == i] = np.inf
+            if k < 2:
+                return np.zeros(n, dtype=np.int64)
+            order = np.argsort(dist, axis=1)[:, :2]
+            d = np.take_along_axis(dist, order, axis=1)
+            o = np.take_along_axis(own, order, axis=1)
+            ok = np.isfinite(d[:, 0]) & (d[:, 0] < (LOWE ** 2) * d[:, 1])
+            return np.bincount(o[ok, 0], minlength=n)
+
+        for i, name in enumerate(images):
+            if time_left() < TIME_BUDGET * 0.35:
+                log("Timp insuficient la retrieval, ma opresc")
                 break
+            vn = np.zeros(n, dtype=np.int64)
+            vf = np.zeros(n, dtype=np.int64)
+            if descs[i] is not None:
+                vn = vote(descs[i], i)
+            g = load_gray(zf, name, RETR_SIDE)
+            if g is not None:
+                _, df = compute(sift, cv2.flip(g, 1))
+                if df is not None:
+                    vf = vote(df, i)
+            vn[i] = 0
+            vf[i] = 0
+            tot = vn + vf
+            top = np.argsort(-tot)[:MAX_CAND_PER_IMG]
+            for j in top:
+                if tot[j] >= VOTE_MIN and j != i:
+                    key = (min(i, int(j)), max(i, int(j)))
+                    e = cand.setdefault(key, [0, 0])
+                    e[0] = max(e[0], int(vn[j]))
+                    e[1] = max(e[1], int(vf[j]))
+            if (i + 1) % 200 == 0:
+                log(f"Retrieval {i + 1}/{n} | candidati {len(cand)}")
 
-            if image_a != image_b:
+    # candidati dHash
+    popc = np.array([bin(x).count("1") for x in range(256)], dtype=np.uint8)
+    sure = set()
+    chunk = 64
+    for s in range(0, n, chunk):
+        e_ = min(n, s + chunk)
+        x = (hashes[s:e_, None] ^ hashes[None, :]).view(np.uint8)
+        x = x.reshape(e_ - s, n, 8)
+        dist = popc[x].sum(axis=2)
+        for r in range(e_ - s):
+            i = s + r
+            js = np.where(dist[r] <= DHASH_CAND)[0]
+            for j in js:
+                if j > i:
+                    key = (i, int(j))
+                    if key not in cand:
+                        cand[key] = [VOTE_MIN, 0]
+                    if dist[r][j] <= DHASH_ACCEPT:
+                        sure.add(key)
+    return cand, sure
 
-                candidates.append(
-                    (image_a, image_b)
-                )
 
-            j += 1
+# ---------------- verificare ----------------
+class Verifier:
+    def __init__(self, zf, images):
+        self.zf = zf
+        self.images = images
+        self.sift = cv2.SIFT_create(nfeatures=VER_FEATS)
+        self.bf = cv2.BFMatcher(cv2.NORM_L2)
+        self.cache = OrderedDict()
 
-    return candidates
+    def feat(self, i, flip):
+        key = (i, flip)
+        if key in self.cache:
+            self.cache.move_to_end(key)
+            return self.cache[key]
+        g = load_gray(self.zf, self.images[i], VER_SIDE)
+        if g is not None and flip:
+            g = cv2.flip(g, 1)
+        kp, des = compute(self.sift, g)
+        res = None
+        if des is not None:
+            pts = np.float32([k.pt for k in kp])
+            res = (pts, des)
+        self.cache[key] = res
+        if len(self.cache) > 150:
+            self.cache.popitem(last=False)
+        return res
+
+    def geom(self, fa, fb):
+        if fa is None or fb is None:
+            return False
+        pa, da = fa
+        pb, db = fb
+        try:
+            m = self.bf.knnMatch(da, db, k=2)
+        except cv2.error:
+            return False
+        good = [p[0] for p in m
+                if len(p) == 2 and p[0].distance < LOWE * p[1].distance]
+        if len(good) < MIN_GOOD:
+            return False
+        src = np.float32([pa[g.queryIdx] for g in good]).reshape(-1, 1, 2)
+        dst = np.float32([pb[g.trainIdx] for g in good]).reshape(-1, 1, 2)
+
+        try:
+            M, mask = cv2.estimateAffine2D(
+                src, dst, method=cv2.RANSAC,
+                ransacReprojThreshold=AFF_THR, maxIters=2000,
+                confidence=0.99)
+            if M is not None and mask is not None:
+                det = M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
+                inl = int(mask.sum())
+                if (0.04 < det < 25 and inl >= AFF_MIN_INL
+                        and inl / len(good) >= AFF_MIN_RATIO):
+                    return True
+        except cv2.error:
+            pass
+
+        if len(good) >= HOM_MIN_INL:
+            try:
+                H, mask = cv2.findHomography(src, dst, cv2.RANSAC, HOM_THR)
+                if H is not None and mask is not None:
+                    inl = int(mask.sum())
+                    if (inl >= HOM_MIN_INL
+                            and inl / len(good) >= HOM_MIN_RATIO):
+                        return True
+            except cv2.error:
+                pass
+        return False
+
+    def check(self, i, j, vn, vf):
+        fa = self.feat(i, False)
+        if vn >= VOTE_MIN:
+            if self.geom(fa, self.feat(j, False)):
+                return True
+        if vf >= VOTE_MIN:
+            if self.geom(fa, self.feat(j, True)):
+                return True
+        return False
 
 
-# ==========================================
-# PROGRAM PRINCIPAL
-# ==========================================
+# ---------------- evaluare locala ----------------
+def evaluate(pred):
+    if not os.path.exists(TRAIN_FILE):
+        return
+    try:
+        truth = set()
+        with open(TRAIN_FILE, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                a, b = r["image_a"], r["image_b"]
+                truth.add(frozenset((a, b)))
+        p = set(frozenset(x) for x in pred)
+        tp = len(p & truth)
+        prec = tp / len(p) if p else 0
+        rec = tp / len(truth) if truth else 0
+        f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0
+        log(f"[LOCAL] precision {prec:.4f} recall {rec:.4f} f1 {f1:.4f}")
+    except Exception as e:
+        log("Evaluare locala esuata:", e)
+
 
 def main():
-
-    # Creamem CSV-ul de la inceput
-    save_output([])
-
-    print("Deschidem arhiva:", INPUT_FILE)
-
-    # Verificam existenta arhivei
-    if not os.path.exists(INPUT_FILE):
-
-        print("EROARE: test-input.zip nu exista.")
+    save_output([])  # mereu exista un output valid
+    if not os.path.exists(INPUT_FILE) or not zipfile.is_zipfile(INPUT_FILE):
+        log("test-input.zip lipseste sau nu e valid")
         return
-
-    # Verificam daca este ZIP valid
-    if not zipfile.is_zipfile(INPUT_FILE):
-
-        print("EROARE: test-input.zip nu este o arhiva ZIP valida.")
-        return
-
-    # Deschidem arhiva
+    results = []
     try:
-
-        zip_file = zipfile.ZipFile(
-            INPUT_FILE,
-            "r"
-        )
-
-    except Exception as error:
-
-        print("EROARE la deschiderea arhivei:", error)
-        return
-
-    with zip_file:
-
-        # Gasim imaginile
-        images = get_images(zip_file)
-
-        print("Imagini gasite:", len(images))
-
-        if len(images) < 2:
-
-            print("Nu exista suficiente imagini.")
-            return
-
-        # Generam perechile candidate
-        candidates = generate_candidates(images)
-
-        print("Perechi candidate:", len(candidates))
-
-        results = []
-
-        total = len(candidates)
-
-        # Analizam fiecare pereche
-        for index, (image_a, image_b) in enumerate(
-            candidates,
-            start=1
-        ):
-
-            if analyze_pair(
-                zip_file,
-                image_a,
-                image_b
-            ):
-
-                results.append(
-                    (image_a, image_b)
-                )
-
-            if index % 100 == 0 or index == total:
-
-                print(
-                    f"Procesate: {index}/{total} | "
-                    f"Duplicate gasite: {len(results)}"
-                )
-
-        # Salvam rezultatele finale
+        with zipfile.ZipFile(INPUT_FILE, "r") as zf:
+            images = sorted(n for n in zf.namelist()
+                            if not n.endswith("/")
+                            and n.lower().endswith(EXTS)
+                            and not os.path.basename(n).startswith("."))
+            log("Imagini:", len(images))
+            if len(images) < 2:
+                return
+            cand, sure = find_candidates(zf, images)
+            log("Candidati:", len(cand))
+            ver = Verifier(zf, images)
+            keys = sorted(cand.keys())
+            for t, key in enumerate(keys, 1):
+                if time_left() < 20:
+                    log("Limita de timp atinsa, salvez rezultatele partiale")
+                    break
+                i, j = key
+                vn, vf = cand[key]
+                ok = key in sure
+                if not ok:
+                    try:
+                        ok = ver.check(i, j, vn, vf)
+                    except Exception:
+                        ok = False
+                if ok:
+                    results.append((images[i], images[j]))
+                if t % 200 == 0:
+                    log(f"Verificate {t}/{len(keys)} | gasite {len(results)}")
+                    save_output(results)
+    except Exception as e:
+        log("EROARE:", e)
+    finally:
         save_output(results)
-
-        print("\n==============================")
-        print("ANALIZA TERMINATA!")
-        print("Imagini:", len(images))
-        print("Perechi candidate:", total)
-        print("Duplicate gasite:", len(results))
-        print("Fisier generat:", OUTPUT_FILE)
-        print("==============================")
+        log("Gata. Perechi:", len(results))
+        evaluate(results)
 
 
 if __name__ == "__main__":
