@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1668" height="162" viewBox="0 0 1668 162">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font:9px sans-serif;fill:#333}.dot{fill:#111}</style>
+<text x="52" y="15" font-size="12">Dumont d'Urville corrupted SYNOP reports (1072 points)</text>
+<text x="4" y="37">00Z</text>
+<line x1="52" y1="40" x2="1660" y2="40" stroke="#ddd"/>
+<text x="4" y="49">03Z</text>
+<line x1="52" y1="52" x2="1660" y2="52" stroke="#ddd"/>
+<text x="4" y="61">06Z</text>
+<line x1="52" y1="64" x2="1660" y2="64" stroke="#ddd"/>
+<text x="4" y="73">09Z</text>
+<line x1="52" y1="76" x2="1660" y2="76" stroke="#ddd"/>
+<text x="4" y="85">12Z</text>
+<line x1="52" y1="88" x2="1660" y2="88" stroke="#ddd"/>
+<text x="4" y="97">15Z</text>
+<line x1="52" y1="100" x2="1660" y2="100" stroke="#ddd"/>
+<text x="4" y="109">18Z</text>
+<line x1="52" y1="112" x2="1660" y2="112" stroke="#ddd"/>
+<text x="4" y="121">21Z</text>
+<line x1="52" y1="124" x2="1660" y2="124" stroke="#ddd"/>
+<text x="52" y="137">1</text>
+<line x1="52" y1="28" x2="52" y2="124" stroke="#eee"/>
+<text x="112" y="137">6</text>
+<line x1="112" y1="28" x2="112" y2="124" stroke="#eee"/>
+<text x="172" y="137">11</text>
+<line x1="172" y1="28" x2="172" y2="124" stroke="#eee"/>
+<text x="232" y="137">16</text>
+<line x1="232" y1="28" x2="232" y2="124" stroke="#eee"/>
+<text x="292" y="137">21</text>
+<line x1="292" y1="28" x2="292" y2="124" stroke="#eee"/>
+<text x="352" y="137">26</text>
+<line x1="352" y1="28" x2="352" y2="124" stroke="#eee"/>
+<text x="412" y="137">31</text>
+<line x1="412" y1="28" x2="412" y2="124" stroke="#eee"/>
+<text x="472" y="137">36</text>
+<line x1="472" y1="28" x2="472" y2="124" stroke="#eee"/>
+<text x="532" y="137">41</text>
+<line x1="532" y1="28" x2="532" y2="124" stroke="#eee"/>
+<text x="592" y="137">46</text>
+<line x1="592" y1="28" x2="592" y2="124" stroke="#eee"/>
+<text x="652" y="137">51</text>
+<line x1="652" y1="28" x2="652" y2="124" stroke="#eee"/>
+<text x="712" y="137">56</text>
+<line x1="712" y1="28" x2="712" y2="124" stroke="#eee"/>
+<text x="772" y="137">61</text>
+<line x1="772" y1="28" x2="772" y2="124" stroke="#eee"/>
+<text x="832" y="137">66</text>
+<line x1="832" y1="28" x2="832" y2="124" stroke="#eee"/>
+<text x="892" y="137">71</text>
+<line x1="892" y1="28" x2="892" y2="124" stroke="#eee"/>
+<text x="952" y="137">76</text>
+<line x1="952" y1="28" x2="952" y2="124" stroke="#eee"/>
+<text x="1012" y="137">81</text>
+<line x1="1012" y1="28" x2="1012" y2="124" stroke="#eee"/>
+<text x="1072" y="137">86</text>
+<line x1="1072" y1="28" x2="1072" y2="124" stroke="#eee"/>
+<text x="1132" y="137">91</text>
+<line x1="1132" y1="28" x2="1132" y2="124" stroke="#eee"/>
+<text x="1192" y="137">96</text>
+<line x1="1192" y1="28" x2="1192" y2="124" stroke="#eee"/>
+<text x="1252" y="137">101</text>
+<line x1="1252" y1="28" x2="1252" y2="124" stroke="#eee"/>
+<text x="1312" y="137">106</text>
+<line x1="1312" y1="28" x2="1312" y2="124" stroke="#eee"/>
+<text x="1372" y="137">111</text>
+<line x1="1372" y1="28" x2="1372" y2="124" stroke="#eee"/>
+<text x="1432" y="137">116</text>
+<line x1="1432" y1="28" x2="1432" y2="124" stroke="#eee"/>
+<text x="1492" y="137">121</text>
+<line x1="1492" y1="28" x2="1492" y2="124" stroke="#eee"/>
+<text x="1552" y="137">126</text>
+<line x1="1552" y1="28" x2="1552" y2="124" stroke="#eee"/>
+<text x="1612" y="137">131</text>
+<line x1="1612" y1="28" x2="1612" y2="124" stroke="#eee"/>
+<circle class="dot" cx="58.0" cy="58.0" r="3.2"><title>1987-03-07 06Z, id 3: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="118.0" cy="46.0" r="3.2"><title>1987-03-12 03Z, id 42: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="118.0" cy="58.0" r="3.2"><title>1987-03-12 06Z, id 43: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range</title></circle>
+<circle class="dot" cx="118.0" cy="70.0" r="3.2"><title>1987-03-12 09Z, id 44: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="118.0" cy="82.0" r="3.2"><title>1987-03-12 12Z, id 45: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="130.0" cy="34.0" r="3.2"><title>1987-03-13 00Z, id 49: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="130.0" cy="58.0" r="3.2"><title>1987-03-13 06Z, id 51: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="142.0" cy="34.0" r="3.2"><title>1987-03-14 00Z, id 57: 12-hour minimum contradicts sampled temperature</title></circle>
+<circle class="dot" cx="142.0" cy="58.0" r="3.2"><title>1987-03-14 06Z, id 59: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="142.0" cy="82.0" r="3.2"><title>1987-03-14 12Z, id 61: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="250.0" cy="58.0" r="3.2"><title>1987-03-23 06Z, id 131: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="274.0" cy="58.0" r="3.2"><title>1987-03-25 06Z, id 147: wind speed beyond station range</title></circle>
+<circle class="dot" cx="406.0" cy="46.0" r="3.2"><title>1987-04-05 03Z, id 234: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="406.0" cy="58.0" r="3.2"><title>1987-04-05 06Z, id 235: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="406.0" cy="70.0" r="3.2"><title>1987-04-05 09Z, id 236: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="406.0" cy="94.0" r="3.2"><title>1987-04-05 15Z, id 238: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="418.0" cy="46.0" r="3.2"><title>1987-04-06 03Z, id 242: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="418.0" cy="70.0" r="3.2"><title>1987-04-06 09Z, id 244: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="418.0" cy="94.0" r="3.2"><title>1987-04-06 15Z, id 246: pressure/tendency chain contradiction</title></circle>
+<circle class="dot" cx="430.0" cy="46.0" r="3.2"><title>1987-04-07 03Z, id 250: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range</title></circle>
+<circle class="dot" cx="430.0" cy="70.0" r="3.2"><title>1987-04-07 09Z, id 252: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="430.0" cy="82.0" r="3.2"><title>1987-04-07 12Z, id 253: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="430.0" cy="94.0" r="3.2"><title>1987-04-07 15Z, id 254: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="466.0" cy="106.0" r="3.2"><title>1987-04-10 18Z, id 279: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="490.0" cy="118.0" r="3.2"><title>1987-04-12 21Z, id 296: invalid wind direction code</title></circle>
+<circle class="dot" cx="622.0" cy="46.0" r="3.2"><title>1987-04-23 03Z, id 378: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="742.0" cy="34.0" r="3.2"><title>1987-05-03 00Z, id 457: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="742.0" cy="46.0" r="3.2"><title>1987-05-03 03Z, id 458: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range</title></circle>
+<circle class="dot" cx="742.0" cy="58.0" r="3.2"><title>1987-05-03 06Z, id 459: Nh exceeds total cloud cover</title></circle>
+<circle class="dot" cx="742.0" cy="70.0" r="3.2"><title>1987-05-03 09Z, id 460: Nh exceeds total cloud cover</title></circle>
+<circle class="dot" cx="742.0" cy="82.0" r="3.2"><title>1987-05-03 12Z, id 461: pressure/tendency chain contradiction</title></circle>
+<circle class="dot" cx="754.0" cy="34.0" r="3.2"><title>1987-05-04 00Z, id 465: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="754.0" cy="58.0" r="3.2"><title>1987-05-04 06Z, id 467: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="766.0" cy="46.0" r="3.2"><title>1987-05-05 03Z, id 474: pressure/tendency chain contradiction</title></circle>
+<circle class="dot" cx="766.0" cy="70.0" r="3.2"><title>1987-05-05 09Z, id 476: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="766.0" cy="82.0" r="3.2"><title>1987-05-05 12Z, id 477: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="814.0" cy="46.0" r="3.2"><title>1987-05-09 03Z, id 506: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="838.0" cy="106.0" r="3.2"><title>1987-05-11 18Z, id 527: wind speed beyond station range</title></circle>
+<circle class="dot" cx="922.0" cy="46.0" r="3.2"><title>1987-05-18 03Z, id 578: wind speed beyond station range</title></circle>
+<circle class="dot" cx="934.0" cy="70.0" r="3.2"><title>1987-05-19 09Z, id 588: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="934.0" cy="82.0" r="3.2"><title>1987-05-19 12Z, id 589: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="934.0" cy="94.0" r="3.2"><title>1987-05-19 15Z, id 590: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="934.0" cy="106.0" r="3.2"><title>1987-05-19 18Z, id 591: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="934.0" cy="118.0" r="3.2"><title>1987-05-19 21Z, id 592: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="946.0" cy="70.0" r="3.2"><title>1987-05-20 09Z, id 596: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range</title></circle>
+<circle class="dot" cx="946.0" cy="118.0" r="3.2"><title>1987-05-20 21Z, id 600: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range</title></circle>
+<circle class="dot" cx="958.0" cy="70.0" r="3.2"><title>1987-05-21 09Z, id 604: pressure/tendency chain contradiction</title></circle>
+<circle class="dot" cx="958.0" cy="94.0" r="3.2"><title>1987-05-21 15Z, id 606: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="958.0" cy="106.0" r="3.2"><title>1987-05-21 18Z, id 607: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="958.0" cy="118.0" r="3.2"><title>1987-05-21 21Z, id 608: pressure/tendency chain contradiction</title></circle>
+<circle class="dot" cx="970.0" cy="46.0" r="3.2"><title>1987-05-22 03Z, id 610: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="994.0" cy="34.0" r="3.2"><title>1987-05-24 00Z, id 625: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1042.0" cy="82.0" r="3.2"><title>1987-05-28 12Z, id 661: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1054.0" cy="94.0" r="3.2"><title>1987-05-29 15Z, id 670: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="1102.0" cy="82.0" r="3.2"><title>1987-06-02 12Z, id 701: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1126.0" cy="70.0" r="3.2"><title>1987-06-04 09Z, id 716: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1162.0" cy="34.0" r="3.2"><title>1987-06-07 00Z, id 737: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1198.0" cy="58.0" r="3.2"><title>1987-06-10 06Z, id 763: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1318.0" cy="46.0" r="3.2"><title>1987-06-20 03Z, id 842: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="1318.0" cy="58.0" r="3.2"><title>1987-06-20 06Z, id 843: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="1318.0" cy="70.0" r="3.2"><title>1987-06-20 09Z, id 844: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="1318.0" cy="82.0" r="3.2"><title>1987-06-20 12Z, id 845: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="1330.0" cy="34.0" r="3.2"><title>1987-06-21 00Z, id 849: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="1330.0" cy="58.0" r="3.2"><title>1987-06-21 06Z, id 851: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="1342.0" cy="46.0" r="3.2"><title>1987-06-22 03Z, id 858: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="1342.0" cy="58.0" r="3.2"><title>1987-06-22 06Z, id 859: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="1342.0" cy="70.0" r="3.2"><title>1987-06-22 09Z, id 860: snow with visibility over 20 km</title></circle>
+<circle class="dot" cx="1342.0" cy="82.0" r="3.2"><title>1987-06-22 12Z, id 861: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="1366.0" cy="46.0" r="3.2"><title>1987-06-24 03Z, id 874: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1426.0" cy="82.0" r="3.2"><title>1987-06-29 12Z, id 917: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1438.0" cy="34.0" r="3.2"><title>1987-06-30 00Z, id 921: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1534.0" cy="70.0" r="3.2"><title>1987-07-08 09Z, id 988: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1558.0" cy="94.0" r="3.2"><title>1987-07-10 15Z, id 1006: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1594.0" cy="58.0" r="3.2"><title>1987-07-13 06Z, id 1027: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1594.0" cy="70.0" r="3.2"><title>1987-07-13 09Z, id 1028: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="1594.0" cy="82.0" r="3.2"><title>1987-07-13 12Z, id 1029: isolated temperature jump contradicted by 12-hour extreme</title></circle>
+<circle class="dot" cx="1594.0" cy="94.0" r="3.2"><title>1987-07-13 15Z, id 1030: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1594.0" cy="106.0" r="3.2"><title>1987-07-13 18Z, id 1031: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="1606.0" cy="58.0" r="3.2"><title>1987-07-14 06Z, id 1035: precipitation reported under clear sky</title></circle>
+<circle class="dot" cx="1618.0" cy="58.0" r="3.2"><title>1987-07-15 06Z, id 1043: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="1618.0" cy="70.0" r="3.2"><title>1987-07-15 09Z, id 1044: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1618.0" cy="82.0" r="3.2"><title>1987-07-15 12Z, id 1045: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1618.0" cy="94.0" r="3.2"><title>1987-07-15 15Z, id 1046: isolated strong-wind turn over 60 degrees</title></circle>
+<circle class="dot" cx="1618.0" cy="106.0" r="3.2"><title>1987-07-15 18Z, id 1047: dewpoint depression below station minimum of 1 C</title></circle>
+<circle class="dot" cx="1630.0" cy="118.0" r="3.2"><title>1987-07-16 21Z, id 1056: incomplete or malformed SYNOP report</title></circle>
+<circle class="dot" cx="1654.0" cy="58.0" r="3.2"><title>1987-07-18 06Z, id 1067: dewpoint depression below station minimum of 1 C</title></circle>
+<text x="52" y="157">Day 1 = 1987-03-07   •   one column per day</text></svg>

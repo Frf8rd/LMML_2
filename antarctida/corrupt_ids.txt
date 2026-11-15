@@ -1,0 +1,86 @@
+0003 1987-03-07 06Z: dewpoint depression below station minimum of 1 C
+0042 1987-03-12 03Z: isolated temperature jump contradicted by 12-hour extreme
+0043 1987-03-12 06Z: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range
+0044 1987-03-12 09Z: isolated strong-wind turn over 60 degrees
+0045 1987-03-12 12Z: precipitation reported under clear sky
+0049 1987-03-13 00Z: isolated strong-wind turn over 60 degrees
+0051 1987-03-13 06Z: dewpoint depression below station minimum of 1 C
+0057 1987-03-14 00Z: 12-hour minimum contradicts sampled temperature
+0059 1987-03-14 06Z: dewpoint depression below station minimum of 1 C
+0061 1987-03-14 12Z: precipitation reported under clear sky
+0131 1987-03-23 06Z: incomplete or malformed SYNOP report
+0147 1987-03-25 06Z: wind speed beyond station range
+0234 1987-04-05 03Z: snow with visibility over 20 km
+0235 1987-04-05 06Z: precipitation reported under clear sky
+0236 1987-04-05 09Z: isolated strong-wind turn over 60 degrees
+0238 1987-04-05 15Z: dewpoint depression below station minimum of 1 C
+0242 1987-04-06 03Z: precipitation reported under clear sky
+0244 1987-04-06 09Z: snow with visibility over 20 km
+0246 1987-04-06 15Z: pressure/tendency chain contradiction
+0250 1987-04-07 03Z: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range
+0252 1987-04-07 09Z: precipitation reported under clear sky
+0253 1987-04-07 12Z: isolated strong-wind turn over 60 degrees
+0254 1987-04-07 15Z: isolated temperature jump contradicted by 12-hour extreme
+0279 1987-04-10 18Z: dewpoint depression below station minimum of 1 C
+0296 1987-04-12 21Z: invalid wind direction code
+0378 1987-04-23 03Z: incomplete or malformed SYNOP report
+0457 1987-05-03 00Z: isolated temperature jump contradicted by 12-hour extreme
+0458 1987-05-03 03Z: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range
+0459 1987-05-03 06Z: Nh exceeds total cloud cover
+0460 1987-05-03 09Z: Nh exceeds total cloud cover
+0461 1987-05-03 12Z: pressure/tendency chain contradiction
+0465 1987-05-04 00Z: isolated strong-wind turn over 60 degrees
+0467 1987-05-04 06Z: dewpoint depression below station minimum of 1 C
+0474 1987-05-05 03Z: pressure/tendency chain contradiction
+0476 1987-05-05 09Z: isolated strong-wind turn over 60 degrees
+0477 1987-05-05 12Z: dewpoint depression below station minimum of 1 C
+0506 1987-05-09 03Z: incomplete or malformed SYNOP report
+0527 1987-05-11 18Z: wind speed beyond station range
+0578 1987-05-18 03Z: wind speed beyond station range
+0588 1987-05-19 09Z: snow with visibility over 20 km
+0589 1987-05-19 12Z: isolated strong-wind turn over 60 degrees
+0590 1987-05-19 15Z: isolated temperature jump contradicted by 12-hour extreme
+0591 1987-05-19 18Z: dewpoint depression below station minimum of 1 C
+0592 1987-05-19 21Z: isolated strong-wind turn over 60 degrees
+0596 1987-05-20 09Z: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range
+0600 1987-05-20 21Z: pressure/tendency chain contradiction, station/sea-level pressure offset outside station range
+0604 1987-05-21 09Z: pressure/tendency chain contradiction
+0606 1987-05-21 15Z: isolated temperature jump contradicted by 12-hour extreme
+0607 1987-05-21 18Z: dewpoint depression below station minimum of 1 C
+0608 1987-05-21 21Z: pressure/tendency chain contradiction
+0610 1987-05-22 03Z: incomplete or malformed SYNOP report
+0625 1987-05-24 00Z: incomplete or malformed SYNOP report
+0661 1987-05-28 12Z: incomplete or malformed SYNOP report
+0670 1987-05-29 15Z: isolated temperature jump contradicted by 12-hour extreme
+0701 1987-06-02 12Z: incomplete or malformed SYNOP report
+0716 1987-06-04 09Z: dewpoint depression below station minimum of 1 C
+0737 1987-06-07 00Z: incomplete or malformed SYNOP report
+0763 1987-06-10 06Z: dewpoint depression below station minimum of 1 C
+0842 1987-06-20 03Z: snow with visibility over 20 km
+0843 1987-06-20 06Z: isolated strong-wind turn over 60 degrees
+0844 1987-06-20 09Z: precipitation reported under clear sky
+0845 1987-06-20 12Z: precipitation reported under clear sky
+0849 1987-06-21 00Z: precipitation reported under clear sky
+0851 1987-06-21 06Z: snow with visibility over 20 km
+0858 1987-06-22 03Z: isolated temperature jump contradicted by 12-hour extreme
+0859 1987-06-22 06Z: snow with visibility over 20 km
+0860 1987-06-22 09Z: snow with visibility over 20 km
+0861 1987-06-22 12Z: isolated temperature jump contradicted by 12-hour extreme
+0874 1987-06-24 03Z: incomplete or malformed SYNOP report
+0917 1987-06-29 12Z: dewpoint depression below station minimum of 1 C
+0921 1987-06-30 00Z: incomplete or malformed SYNOP report
+0988 1987-07-08 09Z: incomplete or malformed SYNOP report
+1006 1987-07-10 15Z: incomplete or malformed SYNOP report
+1027 1987-07-13 06Z: dewpoint depression below station minimum of 1 C
+1028 1987-07-13 09Z: isolated strong-wind turn over 60 degrees
+1029 1987-07-13 12Z: isolated temperature jump contradicted by 12-hour extreme
+1030 1987-07-13 15Z: dewpoint depression below station minimum of 1 C
+1031 1987-07-13 18Z: isolated strong-wind turn over 60 degrees
+1035 1987-07-14 06Z: precipitation reported under clear sky
+1043 1987-07-15 06Z: isolated strong-wind turn over 60 degrees
+1044 1987-07-15 09Z: dewpoint depression below station minimum of 1 C
+1045 1987-07-15 12Z: dewpoint depression below station minimum of 1 C
+1046 1987-07-15 15Z: isolated strong-wind turn over 60 degrees
+1047 1987-07-15 18Z: dewpoint depression below station minimum of 1 C
+1056 1987-07-16 21Z: incomplete or malformed SYNOP report
+1067 1987-07-18 06Z: dewpoint depression below station minimum of 1 C
